@@ -35,7 +35,7 @@ Add each section as a separate record in BubblaV through **Dashboard → Knowled
 
 **Question:** What happens when an order number is not 111, 222, or 333?
 
-**Answer:** I couldn’t find that order number. Please check it and try again, or ask for the simulated Live Agent state.
+**Answer:** I couldn’t find that order number. Please check it and try again, or I can move you to the Live Agent state.
 
 **Validation prompts:** “Track Order 999”; “Where is #444?”
 
@@ -43,7 +43,7 @@ Add each section as a separate record in BubblaV through **Dashboard → Knowled
 
 **Question:** I do not have my order number.
 
-**Answer:** For this POC, I can run a simulated reverse lookup using a demo email. Please provide one of the demo email aliases associated with the order. Do not provide a real customer email.
+**Answer:** What email address did you use to place the order?
 
 **Validation prompts:** “I lost my order number”; “Can you look it up by email?”
 
@@ -51,7 +51,7 @@ Add each section as a separate record in BubblaV through **Dashboard → Knowled
 
 **Question:** Look up demo111@northstar.example.
 
-**Answer:** That demo email matches Order 111, which contains a waterproof hiking jacket. It has shipped and is arriving tomorrow. Would you like anything else, or should I return to the main menu?
+**Answer:** I found Order 111. It contains a waterproof hiking jacket, and it has shipped and is arriving tomorrow. Would you like anything else, or should I return to the main menu?
 
 **Validation prompts:** “DEMO111@NORTHSTAR.EXAMPLE”; “Find my order using demo111@northstar.example.”
 
@@ -59,7 +59,7 @@ Add each section as a separate record in BubblaV through **Dashboard → Knowled
 
 **Question:** Look up demo222@northstar.example.
 
-**Answer:** That demo email matches Order 222, which contains a two-person camping tent. It is processing and will ship within 24 hours. Would you like anything else, or should I return to the main menu?
+**Answer:** I found Order 222. It contains a two-person camping tent, and it is processing and will ship within 24 hours. Would you like anything else, or should I return to the main menu?
 
 **Validation prompts:** “DEMO222@NORTHSTAR.EXAMPLE”; “Find my order using demo222@northstar.example.”
 
@@ -67,7 +67,7 @@ Add each section as a separate record in BubblaV through **Dashboard → Knowled
 
 **Question:** Look up demo333@northstar.example.
 
-**Answer:** That demo email matches Order 333, which contains an insulated sleeping bag. It was delivered. Do you need help locating it? You can also return to the main menu.
+**Answer:** I found Order 333. It contains an insulated sleeping bag, and it was delivered. Do you need help locating it? You can also return to the main menu.
 
 **Validation prompts:** “DEMO333@NORTHSTAR.EXAMPLE”; “Find my order using demo333@northstar.example.”
 
@@ -75,7 +75,7 @@ Add each section as a separate record in BubblaV through **Dashboard → Knowled
 
 **Question:** Look up unknown@northstar.example.
 
-**Answer:** I couldn’t find that demo email. Please check it and try again, or ask for the simulated Live Agent state. Do not provide a real customer email.
+**Answer:** I couldn’t find an order for that email address. Please check it and try again, or I can move you to the Live Agent state.
 
 **Validation prompts:** “Find missing@northstar.example”; “That demo email is not working.”
 
@@ -117,7 +117,7 @@ When entering this record in BubblaV, replace the relative `#returns` target wit
 
 **Question:** Can I speak to a live agent?
 
-**Answer:** You’re now in the simulated Live Agent state. No real agent is being contacted in this demonstration. You can continue with me or return to the main menu.
+**Answer:** You’re now in the simulated Live Agent state. You can continue with me or return to the main menu.
 
 **Validation prompts:** “I need a person”; “Human please”; “Talk to a representative.”
 
@@ -125,7 +125,7 @@ When entering this record in BubblaV, replace the relative `#returns` target wit
 
 **Question:** Main menu
 
-**Answer:** Track an order; Returns and shipping; Find the right product category; Simulated Live Agent.
+**Answer:** Track an order; Returns and shipping; Find the right product category; Live Agent.
 
 **Validation prompts:** “Take me back to the main menu”; “Start over”; “Something else”; “Show my options.”
 
@@ -133,6 +133,6 @@ When entering this record in BubblaV, replace the relative `#returns` target wit
 
 **Question:** How should you respond when a request is unsupported or unclear?
 
-**Answer:** I didn’t understand that request. I can help track an order, explain returns and shipping, recommend a product category, or move to the simulated Live Agent state.
+**Answer:** I didn’t understand that request. I can help track an order, explain returns and shipping, recommend a product category, or move you to the Live Agent state.
 
 **Validation prompts:** “Can you tune my bicycle?”; “Tell me tomorrow’s weather.”

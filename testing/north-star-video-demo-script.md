@@ -1,34 +1,43 @@
-# North Star Support Bot — 2:30 Video Demo Script
+# North Star Support Bot — 2:50 Video Demo Script
 
 Status: Active  
 Owner: The Bench — North Star Support Bot project  
 Source of truth: `/Users/thebenchai/Documents/North Star Support Bot`  
 Last updated: 2026-07-15
 
-## 0:00–0:15 — Public access
+Recording target: 2–3 minute recording. Keep the browser zoomed so the full chat and returns link are readable. Use quick cuts between completed chats when needed; do not wait on response animation.
 
-Open the published GitHub Pages URL in a signed-out browser. Identify the page as the home of North Star Support Bot and show that no account or setup is required.
+## 0:00–0:10 — Public access and framing
 
-## 0:15–0:45 — Order tracking and reverse lookup
+Open the published GitHub Pages URL in a signed-out browser. Say: “This is North Star Support Bot, a fully reviewable customer-support simulation for an outdoor apparel and camping business. It requires no account, API key, purchase, or setup.”
 
-Ask “Where is Order 111?” and show Order 111, its waterproof hiking jacket, and the exact shipped/arriving-tomorrow response. Start a fresh chat, say “I do not have my order number,” then enter `demo111@northstar.example`. Show that it resolves to the same order, contents, and status. Briefly show an invalid lookup and the recovery path.
+## 0:10–0:55 — Order tracking, intent variations, and mock data
 
-## 0:45–1:05 — Returns
+1. Type “Where is my order?” and show the guided response: “What is your order number?” Enter `111` and show Order 111, the waterproof hiking jacket, and the exact result: shipped and arriving tomorrow.
+2. Say: “The same intent recognizes variations such as ‘Track my package.’” Use quick cuts to show:
+   - `Track my package 222` → Order 222 is processing and will ship within 24 hours.
+   - `Was Order 333 delivered?` → Order 333 was delivered and the bot asks whether help locating it is needed.
+   - `Track Order 999` → invalid order with retry or Live Agent options.
+3. Start a fresh chat and type “I do not have my order number.” Show the natural question, “What email address did you use to place the order?” Enter `demo111@northstar.example` and show that it returns Order 111, its contents, exact status, and the next-step choice.
 
-Ask “Can I return an unused item?” Confirm the 30-day window, unused condition, original packaging, and working returns link.
+## 0:55–1:20 — Returns, exchanges, and shipping information
 
-## 1:05–1:35 — Product recommendation
+1. Ask “Can I exchange an unused item?” Show all three supplied policy facts: returns within 30 days, items must be unused, and original packaging is required. Click or point to the working returns link.
+2. Ask “How long is standard shipping?” and show 3–5 business days.
+3. Ask “How fast is expedited shipping?” and show 1–2 business days.
 
-Ask for help preparing for an overnight trip. Answer the bot’s one or two questions and show a Camping gear category recommendation without an invented product.
+## 1:20–1:50 — Product recommendations and guided flow
 
-## 1:35–1:55 — Live Agent
+Ask “What should I bring for an overnight trip?” Show that the bot asks one or two clarifying questions before recommending anything. Answer with the campsite and overnight conditions, then show the Camping gear category recommendation and its one-sentence reason. Say: “For wet, windy hiking conditions, the same flow recommends the Outdoor apparel category. It recommends a category only and does not invent a product.”
 
-Ask for a real person. Show the simulated Live Agent state, confirm that no personal information is requested, and return to the main menu.
+## 1:50–2:15 — Human handoff and return to the main flow
 
-## 1:55–2:15 — Fallback
+Ask “I want a real person.” Show the clearly communicated simulated Live Agent state and its choices to continue or return to the main menu. Type “Main menu” and show the four support choices again. Say: “The handoff is explicit, and the customer can continue interacting or return to the main flow.”
 
-Ask “Can you tune my bicycle?” Show the “I didn’t understand” response and the available recovery options.
+## 2:15–2:32 — Fallback and escalation
 
-## 2:15–2:30 — Shipping and close
+Ask “Can you tune my bicycle?” Show the clear “I didn’t understand” response, the supported options, and the Live Agent escalation path. Say: “An unclear request offers recovery or escalation instead of inventing an answer.”
 
-Confirm standard and expedited shipping times, then identify the code repository, knowledge files, test matrix, and video as the labeled deliverables.
+## 2:32–2:50 — Deliverables and close
+
+Briefly show the GitHub repository and say: “The labeled deliverables include the code repository with instructions, the public testable chatbot, the BubblaV knowledge and configuration files, the complete UAT matrix, and this video. All four core use cases, exact mock order outcomes, policy and shipping facts, intent variations, fallback handling, and main-menu recovery are implemented.”

@@ -10,7 +10,7 @@ North Star Support Bot is a fully reviewable customer-support demonstration for 
 ## Supported behaviors
 
 - Exact order tracking for Orders 111, 222, and 333; every other number is invalid.
-- POC reverse lookup using only the three fixed demo email aliases; no real customer email is collected or stored.
+- Fixed-data reverse lookup using the three supplied evaluator email aliases; customer-facing replies use natural support language.
 - Returns: 30 days, unused items, original packaging.
 - Standard shipping: 3–5 business days; expedited: 1–2 business days.
 - Product-category guidance limited to Outdoor apparel or Camping gear.
@@ -49,5 +49,6 @@ node scripts/set-bubblav-site-id.mjs "$BUBBLAV_SITE_ID"
 
 - Acceptance matrix: `testing/north-star-test-matrix.csv`
 - Video runbook: `testing/north-star-video-demo-script.md`
+- Specification deck: `outputs/North-Star-Support-Bot-Specification-Deck.pptx`
 - BubblaV checklist: `configuration/north-star-bubblav-setup-checklist.md`
 - Accepted design: `docs/superpowers/specs/2026-07-14-north-star-support-bot-design.md`

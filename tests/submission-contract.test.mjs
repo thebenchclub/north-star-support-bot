@@ -28,6 +28,16 @@ test("Q&A guide covers every deterministic answer and the returns link", async (
   ]) assert.match(text, new RegExp(phrase, "i"));
 });
 
+test("customer-facing Q&A answers sound like a real support conversation", async () => {
+  const text = await read("configuration/north-star-bubblav-qa-entry-guide.md");
+  const answers = [...text.matchAll(/^\*\*Answer:\*\*\s*(.+)$/gim)]
+    .map((match) => match[1])
+    .join("\n");
+
+  assert.match(answers, /What email address did you use to place the order\?/i);
+  assert.doesNotMatch(answers, /\bPOC\b|demo email|real customer email|no real agent|in this demonstration/i);
+});
+
 test("test matrix covers all required scenarios", async () => {
   const csv = await read("testing/north-star-test-matrix.csv");
   assert.ok(csv.trim().split("\n").length >= 16);
@@ -36,9 +46,35 @@ test("test matrix covers all required scenarios", async () => {
   }
 });
 
-test("video runbook includes four use cases and fallback", async () => {
+test("video runbook demonstrates every submission requirement", async () => {
   const text = await read("testing/north-star-video-demo-script.md");
-  for (const phrase of ["Order tracking", "demo111@northstar.example", "waterproof hiking jacket", "Returns", "Product recommendation", "Live Agent", "Fallback", "2:30"]) {
+  for (const phrase of [
+    "Order tracking",
+    "What is your order number?",
+    "demo111@northstar.example",
+    "Order 111",
+    "Order 222",
+    "Order 333",
+    "invalid",
+    "shipped and arriving tomorrow",
+    "processing and will ship within 24 hours",
+    "delivered",
+    "30 days",
+    "unused",
+    "original packaging",
+    "returns link",
+    "3–5 business days",
+    "1–2 business days",
+    "one or two",
+    "Camping gear",
+    "Outdoor apparel",
+    "Track my package",
+    "Live Agent",
+    "main menu",
+    "I didn’t understand",
+    "Fallback",
+    "2–3 minute recording"
+  ]) {
     assert.match(text, new RegExp(phrase, "i"));
   }
 });

@@ -92,7 +92,7 @@ After completing any path, the bot will ask whether the customer wants more help
 
 ### 4.3 Order tracking
 
-When the user asks to track an order, the bot will ask for the order number if one was not already provided. If the user says they do not have the order number, the bot will ask for the email associated with the order and explain that the reverse lookup is simulated for the POC. The order number, demo lookup email, contents, and exact outcome will live together in the same order-data record.
+When the user asks to track an order, the bot will ask for the order number if one was not already provided. If the user says they do not have the order number, the bot will ask, “What email address did you use to place the order?” The customer-facing response will not mention POC, demo data, test aliases, or implementation details. The order number, evaluator lookup email, contents, and exact outcome will live together in the same order-data record.
 
 | Order number | Demo lookup email | Contents | Required meaning | Required response behavior |
 |---|---|---|---|---|

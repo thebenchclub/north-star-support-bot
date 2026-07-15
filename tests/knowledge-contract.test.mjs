@@ -43,6 +43,8 @@ test("behavior knowledge defines menu, recovery, fallback, and handoff", async (
     "I didn’t understand"
   ]) assert.match(text, new RegExp(phrase, "i"));
   assert.match(text, /email[\s\S]*only[\s\S]*(order number|unavailable)/i);
+  assert.match(text, /What email address did you use to place the order\?/i);
+  assert.doesNotMatch(text, /explain that the reverse lookup is simulated|do not request or use a real customer email/i);
   assert.match(text, /do not collect[\s\S]*(name|phone|address|password|payment)/i);
 });
 
