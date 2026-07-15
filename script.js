@@ -17,6 +17,8 @@
   document.querySelectorAll("[data-prompt]").forEach((button) => {
     button.addEventListener("click", async () => {
       const prompt = button.dataset.prompt ?? "";
+      setStatus(`Try this prompt in the chat: ${prompt}`);
+      status?.focus();
       let copied = false;
       try {
         await navigator.clipboard.writeText(prompt);
@@ -24,10 +26,9 @@
       } catch {
         copied = false;
       }
-      setStatus(copied
-        ? `Prompt copied: ${prompt} Open the chat bubble and paste it.`
-        : `Try this prompt in the chat: ${prompt}`);
-      status?.focus();
+      if (copied) {
+        setStatus(`Prompt copied: ${prompt} Open the chat bubble and paste it.`);
+      }
     });
   });
 

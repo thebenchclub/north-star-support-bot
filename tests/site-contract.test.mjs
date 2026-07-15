@@ -43,6 +43,15 @@ test("widget loader waits for a BubblaV website identifier", async () => {
   assert.match(script, /if \(!siteId\)/);
 });
 
+test("prompt feedback appears before clipboard permission resolves", async () => {
+  const script = await read("script.js");
+  const fallbackIndex = script.indexOf("setStatus(`Try this prompt");
+  const clipboardIndex = script.indexOf("await navigator.clipboard.writeText");
+  assert.ok(fallbackIndex >= 0, "missing immediate prompt feedback");
+  assert.ok(clipboardIndex >= 0, "missing clipboard write");
+  assert.ok(fallbackIndex < clipboardIndex, "prompt feedback must not wait for clipboard permission");
+});
+
 test("styles include mobile, focus, and reduced-motion rules", async () => {
   const css = await read("styles.css");
   assert.match(css, /@media \(max-width: 760px\)/);
