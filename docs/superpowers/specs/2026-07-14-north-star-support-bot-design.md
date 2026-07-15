@@ -1,9 +1,9 @@
 # North Star Support Bot — Solution Design
 
-Status: Proposed  
+Status: Active  
 Owner: The Bench — North Star Support Bot project  
 Source of truth: `/Users/thebenchai/Documents/North Star Support Bot`  
-Last updated: 2026-07-14
+Last updated: 2026-07-15
 
 ## 1. Purpose
 
@@ -34,7 +34,7 @@ The GitHub Pages site will:
 - Display the required BubblaV chatbot widget.
 - Present the approved return and shipping facts without inventing additional policy details.
 - Work on desktop and mobile browsers.
-- Contain no credentials, personal data, customer data, or secret values.
+- Contain no credentials, real personal data, real customer data, or secret values. Clearly labeled demo email aliases may appear in the POC order dataset.
 
 The repository will remain a simple static site so it can be reviewed and maintained without a build service.
 
@@ -92,19 +92,22 @@ After completing any path, the bot will ask whether the customer wants more help
 
 ### 4.3 Order tracking
 
-When the user asks to track an order, the bot will ask for the order number if one was not already provided. It will match only the following values:
+When the user asks to track an order, the bot will ask for the order number if one was not already provided. If the user says they do not have the order number, the bot will ask for the email associated with the order and explain that the reverse lookup is simulated for the POC. The order number, demo lookup email, contents, and exact outcome will live together in the same order-data record.
 
-| Order number | Required meaning | Required response behavior |
-|---|---|---|
-| 111 | Shipped, arriving tomorrow | State that the order has shipped and is arriving tomorrow. |
-| 222 | Processing, ships in 24 hours | State that the order is processing and will ship within 24 hours. |
-| 333 | Delivered | State that the order was delivered and ask whether the customer needs help locating it. |
-| Any other value | Invalid | Say that the order number could not be found, invite the user to check it, and offer retry or live-agent options. |
+| Order number | Demo lookup email | Contents | Required meaning | Required response behavior |
+|---|---|---|---|---|
+| 111 | `demo111@northstar.example` | Waterproof hiking jacket | Shipped, arriving tomorrow | State the contents, that the order has shipped, and that it is arriving tomorrow. |
+| 222 | `demo222@northstar.example` | Two-person camping tent | Processing, ships in 24 hours | State the contents, that the order is processing, and that it will ship within 24 hours. |
+| 333 | `demo333@northstar.example` | Insulated sleeping bag | Delivered | State the contents, that the order was delivered, and ask whether the customer needs help locating it. |
+| Any other order number or email | Not found | Not found | Invalid | Invite the user to check the value and offer retry or simulated live-agent options. |
 
 Rules:
 
 - Do not invent orders, dates, carriers, tracking links, addresses, or delivery details.
 - Treat `#111`, `Order 111`, and `111` as the same order number.
+- Treat the three demo email aliases case-insensitively and return the same record as the corresponding order-number lookup.
+- Ask for the email only after the user says the order number is unavailable. Do not ask for a name, phone number, address, password, or payment information.
+- The POC reverse lookup uses only the three demo aliases above; it does not query a live customer or commerce system.
 - Do not treat a number embedded in unrelated text as an order request unless the conversation is already in the order-tracking path.
 - After resolving or rejecting the lookup, offer further help or the main menu.
 
@@ -148,7 +151,7 @@ The evaluation requires a simulated “Live Agent” state, not a staffed suppor
 2. Confirm that no real agent is being contacted in this demonstration.
 3. Offer two immediate options: continue with the bot or return to the main menu.
 
-The flow will not require the evaluator to provide a name, email address, phone number, or other personal information.
+The flow will not require the evaluator to provide a name, phone number, address, or other personal information. The only email input permitted in the POC is a clearly labeled demo alias used after the evaluator says the order number is unavailable.
 
 ### 4.8 Fallback
 
@@ -172,7 +175,7 @@ The BubblaV embed script will be placed immediately before the closing `</body>`
 
 Each knowledge file will contain a single focused topic. The content will be concise, factual, and free of unsupported details. The files will be uploaded through BubblaV Dashboard → Knowledge → Files.
 
-The dedicated order file will instruct the chatbot to use only the four allowed outcomes: order `111`, `222`, `333`, or invalid.
+The dedicated order file will store each order number, demo lookup email, contents, and exact outcome in one record. The chatbot may return only Orders `111`, `222`, `333`, or the invalid/not-found outcome.
 
 ### 5.3 High-priority Q&A
 
@@ -185,6 +188,8 @@ The following concepts will receive separate BubblaV Q&A entries:
 - Order 222 status
 - Order 333 status and follow-up
 - Invalid order behavior
+- Missing-order-number email fallback
+- Demo email reverse lookup for Orders 111, 222, and 333
 - Product-recommendation entry point
 - Live-agent request
 - Main-menu recovery
@@ -231,7 +236,7 @@ The page will not require a JavaScript framework. `script.js` will handle only s
 5. BubblaV responds using the approved persona and exact supplied facts.
 6. The conversation returns to further help or the main menu after resolution.
 
-There is no direct browser access to Google Drive, no evaluator authentication, and no custom order API.
+There is no direct browser access to Google Drive, no evaluator authentication, and no custom order API. Email reverse lookup is a deterministic match against the demo aliases in the uploaded order-data file.
 
 ## 8. Error Handling
 
@@ -248,6 +253,8 @@ Testing will cover:
 
 - All four required use cases.
 - Every mock order and at least two invalid order formats.
+- Every demo lookup email plus an unknown email and a missing-order-number prompt.
+- Order contents returned accurately for both order-number and email lookups.
 - Multiple natural-language phrasings for each intent.
 - Direct and indirect live-agent requests.
 - At least one unrelated request that triggers fallback.
@@ -268,6 +275,9 @@ The project is ready for submission only when:
 - The BubblaV widget loads and responds.
 - All four core use cases pass.
 - Orders `111`, `222`, and `333` produce the exact required meanings.
+- The three demo email aliases resolve to the same records as their order numbers.
+- Every successful lookup states what is shipping in the order.
+- An unknown email is rejected without inventing a match.
 - Every other order number is rejected.
 - Return and shipping answers contain only the supplied facts.
 - Multiple intent phrasings are recognized.
@@ -284,7 +294,7 @@ The project is ready for submission only when:
 - Live order, carrier, inventory, or customer data
 - A custom backend or order API
 - Real human-support staffing
-- Collection of personal information
+- Collection or storage of real personal information; only the three fixed demo email aliases are in scope
 - Purchases, checkout, refunds, exchanges, or fulfillment actions
 - Production deployment requirements beyond the public evaluator demo page
 
