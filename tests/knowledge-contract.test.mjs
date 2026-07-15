@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
+const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
+
+test("order knowledge contains exact outcomes", async () => {
+  const text = await read("knowledge/north-star-order-data.md");
+  assert.match(text, /111[\s\S]*shipped[\s\S]*arriving tomorrow/i);
+  assert.match(text, /222[\s\S]*processing[\s\S]*within 24 hours/i);
+  assert.match(text, /333[\s\S]*delivered[\s\S]*help locating/i);
+  assert.match(text, /any other[\s\S]*invalid/i);
+  assert.match(text, /never invent/i);
+});
+
+test("policy knowledge contains only supplied facts", async () => {
+  const text = await read("knowledge/north-star-support-policies.md");
+  for (const phrase of ["30 days", "unused", "original packaging", "3–5 business days", "1–2 business days"]) {
+    assert.match(text, new RegExp(phrase, "i"));
+  }
+  assert.doesNotMatch(text, /restocking|free return label|refund fee|carrier/i);
+});
+
+test("behavior knowledge defines menu, recovery, fallback, and handoff", async () => {
+  const text = await read("knowledge/north-star-brand-and-behavior.md");
+  for (const phrase of [
+    "Track an order",
+    "Returns and exchanges",
+    "Find the right product category",
+    "Speak with a live agent",
+    "simulated Live Agent",
+    "main menu",
+    "I didn’t understand"
+  ]) assert.match(text, new RegExp(phrase, "i"));
+  assert.match(text, /do not collect[\s\S]*(name|email|phone)/i);
+});
+
+test("product guidance is bounded to two categories", async () => {
+  const text = await read("knowledge/north-star-product-guidance.md");
+  for (const phrase of ["one or two", "Outdoor apparel", "Camping gear", "Do not invent"]) {
+    assert.match(text, new RegExp(phrase, "i"));
+  }
+});
