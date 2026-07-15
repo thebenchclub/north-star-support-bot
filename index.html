@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="North Star Support Bot is the home of an outdoor retail customer-support chatbot powered by BubblaV.">
+  <meta name="theme-color" content="#112e28">
+  <title>North Star Support Bot | Outdoor Customer Support</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" aria-label="Primary navigation">
+    <a class="brand" href="#top" aria-label="North Star Support Bot home">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>North Star</span>
+    </a>
+    <nav aria-label="Page sections">
+      <a href="#support">Support</a>
+      <a href="#returns">Policies</a>
+      <a href="#test-guide">Try the bot</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <div class="hero-copy-block">
+        <p class="eyebrow">Home of the North Star chatbot</p>
+        <h1 id="page-title">North Star<br><span>Support Bot</span></h1>
+        <p class="hero-copy">Friendly, concise support for outdoor apparel and camping gear—from order questions to the right next step.</p>
+        <div class="hero-actions">
+          <button class="primary-action" type="button" data-chat-launch>
+            <span aria-hidden="true">✦</span> Open North Star
+          </button>
+          <a class="secondary-action" href="#test-guide">See test prompts</a>
+        </div>
+        <p class="chat-status" data-chat-status tabindex="-1" aria-live="polite">The North Star chatbot will appear after its BubblaV connection is added.</p>
+      </div>
+
+      <div class="north-star-panel" aria-label="North Star chatbot overview">
+        <div class="star-field" aria-hidden="true">
+          <span class="star star-one">✦</span>
+          <span class="star star-two">·</span>
+          <span class="star star-three">·</span>
+          <span class="star star-four">·</span>
+          <span class="trail-line"></span>
+        </div>
+        <div class="bot-card">
+          <div class="bot-identity">
+            <span class="bot-avatar" aria-hidden="true">✦</span>
+            <div><strong>North Star</strong><small>Outdoor support guide</small></div>
+            <span class="online-dot"><i></i> Ready</span>
+          </div>
+          <p>Hi! I can help you:</p>
+          <ul>
+            <li>Track an order</li>
+            <li>Review returns and shipping</li>
+            <li>Choose a product category</li>
+            <li>Reach the simulated Live Agent state</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="support-section" id="support" aria-labelledby="support-title">
+      <div class="section-heading">
+        <p class="eyebrow">Follow the clearest path</p>
+        <h2 id="support-title">Four ways North Star can help</h2>
+      </div>
+      <div class="support-grid">
+        <article><span>01</span><h3>Track an order</h3><p>Check one of the approved demonstration orders and get an exact status.</p></article>
+        <article><span>02</span><h3>Returns &amp; exchanges</h3><p>Review the supplied return requirements without invented policy details.</p></article>
+        <article><span>03</span><h3>Product guidance</h3><p>Answer one or two questions and find the right top-level category.</p></article>
+        <article><span>04</span><h3>Live Agent</h3><p>Enter a simulated handoff, then continue or return to the main menu.</p></article>
+      </div>
+    </section>
+
+    <section class="policy-band" id="returns" aria-labelledby="policy-title">
+      <div class="policy-intro">
+        <p class="eyebrow">Known facts only</p>
+        <h2 id="policy-title">Simple policies.<br>Exact answers.</h2>
+      </div>
+      <article><span aria-hidden="true">↩</span><h3>Returns</h3><p>30-day returns. Items must be unused and in their original packaging.</p></article>
+      <article><span aria-hidden="true">→</span><h3>Shipping</h3><p>Standard: 3–5 business days.<br>Expedited: 1–2 business days.</p></article>
+    </section>
+
+    <section class="test-guide" id="test-guide" aria-labelledby="guide-title">
+      <div class="section-heading">
+        <p class="eyebrow">Evaluator guide</p>
+        <h2 id="guide-title">Put North Star through every required flow</h2>
+        <p>Select a prompt to copy it, then paste it into the BubblaV chat bubble.</p>
+      </div>
+      <div class="prompt-list">
+        <button type="button" data-prompt="Where is Order 111?"><span>Order 111</span>“Where is my order?”</button>
+        <button type="button" data-prompt="Track Order 222"><span>Order 222</span>“Track my package.”</button>
+        <button type="button" data-prompt="Was Order 333 delivered?"><span>Order 333</span>“Was this delivered?”</button>
+        <button type="button" data-prompt="Can I return an unused item?"><span>Returns</span>“Can I return this?”</button>
+        <button type="button" data-prompt="How long is expedited shipping?"><span>Shipping</span>“How fast is expedited?”</button>
+        <button type="button" data-prompt="Help me choose gear for an overnight trip"><span>Recommendation</span>“What should I shop for?”</button>
+        <button type="button" data-prompt="I want a real person"><span>Handoff</span>“I want a real person.”</button>
+        <button type="button" data-prompt="Can you tune my bicycle?"><span>Fallback</span>“Can you tune my bicycle?”</button>
+      </div>
+      <p class="demo-note"><strong>Simulation note:</strong> Only Orders 111, 222, and 333 are valid. Every other number must be rejected.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✦</span><span>North Star Support Bot</span></a>
+    <p>Simulated outdoor customer-support experience powered by BubblaV.</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
