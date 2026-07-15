@@ -34,10 +34,10 @@ test("page is accessible and loads local assets", async () => {
   ]) assert.match(html, pattern);
 });
 
-test("widget loader waits for a BubblaV website identifier", async () => {
+test("widget loader uses a valid BubblaV website identifier", async () => {
   const config = await read("config.js");
   const script = await read("script.js");
-  assert.match(config, /bubblavSiteId:\s*""/);
+  assert.match(config, /bubblavSiteId:\s*"[A-Za-z0-9_-]{6,}"/);
   assert.match(script, /https:\/\/www\.bubblav\.com\/widget\.js/);
   assert.match(script, /dataset\.siteId/);
   assert.match(script, /if \(!siteId\)/);
