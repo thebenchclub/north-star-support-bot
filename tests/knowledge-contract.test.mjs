@@ -11,6 +11,16 @@ test("order knowledge contains exact outcomes", async () => {
   assert.match(text, /333[\s\S]*delivered[\s\S]*help locating/i);
   assert.match(text, /any other[\s\S]*invalid/i);
   assert.match(text, /never invent/i);
+  for (const phrase of [
+    "demo111@northstar.example",
+    "demo222@northstar.example",
+    "demo333@northstar.example",
+    "waterproof hiking jacket",
+    "two-person camping tent",
+    "insulated sleeping bag",
+    "case-insensitively",
+    "do not have the order number"
+  ]) assert.match(text, new RegExp(phrase, "i"));
 });
 
 test("policy knowledge contains only supplied facts", async () => {
@@ -32,7 +42,8 @@ test("behavior knowledge defines menu, recovery, fallback, and handoff", async (
     "main menu",
     "I didn’t understand"
   ]) assert.match(text, new RegExp(phrase, "i"));
-  assert.match(text, /do not collect[\s\S]*(name|email|phone)/i);
+  assert.match(text, /email[\s\S]*only[\s\S]*(order number|unavailable)/i);
+  assert.match(text, /do not collect[\s\S]*(name|phone|address|password|payment)/i);
 });
 
 test("product guidance is bounded to two categories", async () => {
