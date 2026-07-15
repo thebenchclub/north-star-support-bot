@@ -1,1 +1,3 @@
 .worktrees/
+outputs/*
+!outputs/North-Star-Support-Bot-Specification-Deck.pptx
