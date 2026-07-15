@@ -123,11 +123,11 @@ When entering this record in BubblaV, replace the relative `#returns` target wit
 
 ## Main menu
 
-**Question:** Take me back to the main menu.
+**Question:** Main menu
 
-**Answer:** I can help track an order, explain returns and shipping, recommend a product category, or enter the simulated Live Agent state.
+**Answer:** Track an order; Returns and shipping; Find the right product category; Simulated Live Agent.
 
-**Validation prompts:** “Start over”; “Something else”; “Show my options.”
+**Validation prompts:** “Take me back to the main menu”; “Start over”; “Something else”; “Show my options.”
 
 ## Fallback
 

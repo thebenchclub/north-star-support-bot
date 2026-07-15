@@ -10,6 +10,7 @@ North Star Support Bot is a fully reviewable customer-support demonstration for 
 ## Supported behaviors
 
 - Exact order tracking for Orders 111, 222, and 333; every other number is invalid.
+- POC reverse lookup using only the three fixed demo email aliases; no real customer email is collected or stored.
 - Returns: 30 days, unused items, original packaging.
 - Standard shipping: 3–5 business days; expedited: 1–2 business days.
 - Product-category guidance limited to Outdoor apparel or Camping gear.
