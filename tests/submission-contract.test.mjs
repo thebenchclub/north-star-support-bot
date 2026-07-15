@@ -17,21 +17,28 @@ test("Q&A guide covers every deterministic answer and the returns link", async (
     "simulated Live Agent",
     "main menu",
     "I didn’t understand",
-    "#returns"
+    "#returns",
+    "demo111@northstar.example",
+    "demo222@northstar.example",
+    "demo333@northstar.example",
+    "waterproof hiking jacket",
+    "two-person camping tent",
+    "insulated sleeping bag",
+    "do not have my order number"
   ]) assert.match(text, new RegExp(phrase, "i"));
 });
 
 test("test matrix covers all required scenarios", async () => {
   const csv = await read("testing/north-star-test-matrix.csv");
   assert.ok(csv.trim().split("\n").length >= 16);
-  for (const id of ["ORD-111", "ORD-222", "ORD-333", "ORD-BAD", "RET-01", "SHIP-01", "REC-01", "HAND-01", "FALL-01", "MENU-01", "PUBLIC-01"]) {
+  for (const id of ["ORD-111", "ORD-222", "ORD-333", "ORD-BAD", "ORD-CONT-111", "ORD-CONT-222", "ORD-CONT-333", "EMAIL-ASK", "EMAIL-111", "EMAIL-222", "EMAIL-333", "EMAIL-BAD", "RET-01", "SHIP-01", "REC-01", "HAND-01", "FALL-01", "MENU-01", "PUBLIC-01"]) {
     assert.match(csv, new RegExp(id));
   }
 });
 
 test("video runbook includes four use cases and fallback", async () => {
   const text = await read("testing/north-star-video-demo-script.md");
-  for (const phrase of ["Order tracking", "Returns", "Product recommendation", "Live Agent", "Fallback", "2:30"]) {
+  for (const phrase of ["Order tracking", "demo111@northstar.example", "waterproof hiking jacket", "Returns", "Product recommendation", "Live Agent", "Fallback", "2:30"]) {
     assert.match(text, new RegExp(phrase, "i"));
   }
 });

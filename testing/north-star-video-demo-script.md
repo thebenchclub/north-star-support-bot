@@ -9,11 +9,11 @@ Last updated: 2026-07-15
 
 Open the published GitHub Pages URL in a signed-out browser. Identify the page as the home of North Star Support Bot and show that no account or setup is required.
 
-## 0:15–0:40 — Order tracking
+## 0:15–0:45 — Order tracking and reverse lookup
 
-Ask “Where is Order 111?” and show the exact shipped response. Then ask for Order 999 and show the invalid-order recovery.
+Ask “Where is Order 111?” and show Order 111, its waterproof hiking jacket, and the exact shipped/arriving-tomorrow response. Start a fresh chat, say “I do not have my order number,” then enter `demo111@northstar.example`. Show that it resolves to the same order, contents, and status. Briefly show an invalid lookup and the recovery path.
 
-## 0:40–1:05 — Returns
+## 0:45–1:05 — Returns
 
 Ask “Can I return an unused item?” Confirm the 30-day window, unused condition, original packaging, and working returns link.
 

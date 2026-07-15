@@ -11,7 +11,7 @@ Add each section as a separate record in BubblaV through **Dashboard → Knowled
 
 **Question:** Where is Order 111?
 
-**Answer:** Your order has shipped and is arriving tomorrow. Would you like anything else, or should I return to the main menu?
+**Answer:** Order 111 contains a waterproof hiking jacket. It has shipped and is arriving tomorrow. Would you like anything else, or should I return to the main menu?
 
 **Validation prompts:** “Track Order 111”; “Where is #111?”; “What is the status of my 111 order?”
 
@@ -19,7 +19,7 @@ Add each section as a separate record in BubblaV through **Dashboard → Knowled
 
 **Question:** What is the status of Order 222?
 
-**Answer:** Your order is processing and will ship within 24 hours. Would you like anything else, or should I return to the main menu?
+**Answer:** Order 222 contains a two-person camping tent. It is processing and will ship within 24 hours. Would you like anything else, or should I return to the main menu?
 
 **Validation prompts:** “Track my 222 package”; “When does #222 ship?”
 
@@ -27,7 +27,7 @@ Add each section as a separate record in BubblaV through **Dashboard → Knowled
 
 **Question:** Was Order 333 delivered?
 
-**Answer:** Your order was delivered. Do you need help locating it? You can also return to the main menu.
+**Answer:** Order 333 contains an insulated sleeping bag. It was delivered. Do you need help locating it? You can also return to the main menu.
 
 **Validation prompts:** “Where is #333?”; “Did my 333 order arrive?”
 
@@ -38,6 +38,46 @@ Add each section as a separate record in BubblaV through **Dashboard → Knowled
 **Answer:** I couldn’t find that order number. Please check it and try again, or ask for the simulated Live Agent state.
 
 **Validation prompts:** “Track Order 999”; “Where is #444?”
+
+## Missing order number
+
+**Question:** I do not have my order number.
+
+**Answer:** For this POC, I can run a simulated reverse lookup using a demo email. Please provide one of the demo email aliases associated with the order. Do not provide a real customer email.
+
+**Validation prompts:** “I lost my order number”; “Can you look it up by email?”
+
+## Demo email for Order 111
+
+**Question:** Look up demo111@northstar.example.
+
+**Answer:** That demo email matches Order 111, which contains a waterproof hiking jacket. It has shipped and is arriving tomorrow. Would you like anything else, or should I return to the main menu?
+
+**Validation prompts:** “DEMO111@NORTHSTAR.EXAMPLE”; “Find my order using demo111@northstar.example.”
+
+## Demo email for Order 222
+
+**Question:** Look up demo222@northstar.example.
+
+**Answer:** That demo email matches Order 222, which contains a two-person camping tent. It is processing and will ship within 24 hours. Would you like anything else, or should I return to the main menu?
+
+**Validation prompts:** “DEMO222@NORTHSTAR.EXAMPLE”; “Find my order using demo222@northstar.example.”
+
+## Demo email for Order 333
+
+**Question:** Look up demo333@northstar.example.
+
+**Answer:** That demo email matches Order 333, which contains an insulated sleeping bag. It was delivered. Do you need help locating it? You can also return to the main menu.
+
+**Validation prompts:** “DEMO333@NORTHSTAR.EXAMPLE”; “Find my order using demo333@northstar.example.”
+
+## Unknown demo email
+
+**Question:** Look up unknown@northstar.example.
+
+**Answer:** I couldn’t find that demo email. Please check it and try again, or ask for the simulated Live Agent state. Do not provide a real customer email.
+
+**Validation prompts:** “Find missing@northstar.example”; “That demo email is not working.”
 
 ## Return policy and returns link
 

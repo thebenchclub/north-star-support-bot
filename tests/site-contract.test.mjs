@@ -16,6 +16,8 @@ test("page makes North Star the apparent chatbot home", async () => {
     "Order 111",
     "Order 222",
     "Order 333",
+    "demo111@northstar.example",
+    "Email lookup",
     "30-day returns",
     "3–5 business days",
     "1–2 business days"
